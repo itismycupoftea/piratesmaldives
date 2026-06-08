@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pirates Maldives — Experiencia pirata para familias</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --teal:       #19a0b0;
+  --teal-light: #74c1ca;
+  --teal-pale:  #d0eef1;
+  --teal-deep:  #0e7a87;
+  --cream:      #fff8ef;
+  --cream-dark: #f0e8db;
+  --white:      #ffffff;
+  --text:       #1c1c1c;
+  --text-mid:   #4a4a4a;
+  --text-soft:  #888;
+  --border:     #e2e8ea;
+  --ff: 'Jost', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--ff); background: var(--white); color: var(--text); overflow-x: hidden; }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--teal-light); border-radius: 4px; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  padding: 0 3rem;
+  height: 72px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background .4s, box-shadow .4s;
+}
+nav.scrolled {
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 1px 0 var(--border);
+  backdrop-filter: blur(16px);
+}
+nav.scrolled .nav-logo { color: var(--text); }
+nav.scrolled .nav-logo span { color: var(--teal); }
+nav.scrolled .nav-link { color: var(--text-mid); }
+nav.scrolled .nav-link:hover { color: var(--teal); }
+nav.scrolled .nav-btn { background: var(--teal); color: var(--white); }
+.nav-logo {
+  font-size: 1.25rem; font-weight: 700; letter-spacing: .04em;
+  text-decoration: none; color: var(--white); text-transform: uppercase;
+  transition: color .3s;
+}
+.nav-logo span { color: rgba(255,255,255,.6); font-weight: 300; transition: color .3s; }
+.nav-right { display: flex; align-items: center; gap: 2.5rem; }
+.nav-link {
+  color: rgba(255,255,255,.8); text-decoration: none;
+  font-size: .8rem; font-weight: 500; letter-spacing: .06em;
+  text-transform: uppercase; transition: color .2s;
+}
+.nav-link:hover { color: var(--white); }
+.nav-btn {
+  background: rgba(255,255,255,.15);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,.3);
+  color: var(--white);
+  padding: .55rem 1.5rem; border-radius: 4px;
+  font-size: .78rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+  text-decoration: none; transition: all .2s;
+}
+.nav-btn:hover { background: var(--white); color: var(--teal); border-color: var(--white); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background: linear-gradient(165deg, #062f3a 0%, #0b5e72 40%, #14909e 75%, #74c1ca 100%);
+}
+/* Animated water-like gradient orbs */
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 100% 60% at 30% 40%, rgba(116,193,202,.25) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 80% at 75% 60%, rgba(25,160,176,.2) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 50% at 50% 80%, rgba(6,47,58,.5) 0%, transparent 60%);
+  animation: breathe 8s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  from { opacity: .8; transform: scale(1); }
+  to   { opacity: 1; transform: scale(1.04); }
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(6,47,58,.3) 0%,
+    rgba(6,47,58,.15) 40%,
+    rgba(6,47,58,.6) 80%,
+    rgba(6,47,58,.85) 100%);
+}
+.hero-content { position: relative; z-index: 2; max-width: 860px; padding: 0 2rem; }
+.hero-label {
+  display: inline-block;
+  font-size: .7rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--teal-light);
+  border: 1px solid rgba(116,193,202,.4);
+  padding: .4rem 1.2rem; border-radius: 2px;
+  margin-bottom: 2rem;
+}
+.hero h1 {
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 200;
+  color: var(--white);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  margin-bottom: 1.5rem;
+}
+.hero h1 strong { font-weight: 700; display: block; }
+.hero-sub {
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  color: rgba(255,255,255,.72);
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: 580px;
+  margin: 0 auto 2.5rem;
+}
+.hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-teal {
+  background: var(--teal); color: var(--white);
+  padding: .9rem 2.2rem; border-radius: 4px;
+  font-size: .82rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  text-decoration: none; transition: all .25s; border: none; cursor: pointer;
+}
+.btn-teal:hover { background: var(--teal-deep); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(25,160,176,.35); }
+.btn-ghost {
+  background: transparent; color: rgba(255,255,255,.85);
+  border: 1px solid rgba(255,255,255,.35);
+  padding: .9rem 2.2rem; border-radius: 4px;
+  font-size: .82rem; font-weight: 400; letter-spacing: .06em; text-transform: uppercase;
+  text-decoration: none; transition: all .25s;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,.8); color: var(--white); }
+
+/* Hero stats bar */
+.hero-bar {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: rgba(255,255,255,.07);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+.hero-bar-item {
+  padding: 1.6rem 1.5rem;
+  border-right: 1px solid rgba(255,255,255,.1);
+  text-align: center;
+}
+.hero-bar-item:last-child { border-right: none; }
+.hero-bar-item .n {
+  font-size: 2rem; font-weight: 700; color: var(--white);
+  line-height: 1;
+}
+.hero-bar-item .l { font-size: .7rem; color: rgba(255,255,255,.5); margin-top: .3rem; letter-spacing: .04em; font-weight: 300; text-transform: uppercase; }
+
+/* ─── GENERIC SECTION BASE ─── */
+section { padding: 7rem 2rem; }
+.container { max-width: 1140px; margin: 0 auto; }
+.eyebrow {
+  font-size: .68rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: .8rem;
+}
+h2 {
+  font-size: clamp(1.9rem, 3.5vw, 3rem);
+  font-weight: 300; line-height: 1.15;
+  color: var(--text); letter-spacing: -.01em;
+  margin-bottom: 1.2rem;
+}
+h2 strong { font-weight: 700; }
+h2 em { font-style: normal; color: var(--teal); font-weight: 400; }
+.section-lead {
+  font-size: 1.05rem; color: var(--text-mid); font-weight: 300;
+  line-height: 1.85; max-width: 600px;
+}
+
+/* ─── INTRO ─── */
+.intro { background: var(--white); }
+.intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7rem; align-items: center; }
+.intro-text p { font-size: 1rem; color: var(--text-mid); line-height: 1.9; font-weight: 300; margin-bottom: 1rem; }
+.intro-text p strong { color: var(--text); font-weight: 500; }
+.intro-quote {
+  margin: 2rem 0;
+  padding: 1.5rem 2rem;
+  border-left: 3px solid var(--teal);
+  background: linear-gradient(to right, rgba(116,193,202,.06), transparent);
+  font-size: 1.15rem; font-style: italic; font-weight: 300;
+  color: var(--teal-deep); line-height: 1.6;
+}
+.intro-nums { display: flex; flex-direction: column; }
+.intro-num-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.6rem 0; border-bottom: 1px solid var(--border);
+}
+.intro-num-row:first-child { border-top: 1px solid var(--border); }
+.intro-num-row .n {
+  font-size: 3.5rem; font-weight: 700; color: var(--teal);
+  line-height: 1; letter-spacing: -.03em;
+}
+.intro-num-row .l { font-size: .85rem; color: var(--text-soft); font-weight: 300; text-align: right; max-width: 200px; line-height: 1.5; }
+
+/* ─── CAPTAIN ─── */
+.capitan { background: var(--cream); }
+.capitan-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 7rem; align-items: start; }
+.capitan-text p { font-size: 1rem; color: var(--text-mid); line-height: 1.9; font-weight: 300; margin-bottom: .9rem; }
+.capitan-text p strong { color: var(--text); font-weight: 500; }
+.cap-quote {
+  margin: 2rem 0;
+  padding: 1.5rem 1.8rem;
+  border: 1px solid var(--teal-pale);
+  border-radius: 8px;
+  background: var(--white);
+  font-size: 1.1rem; font-style: italic; font-weight: 300;
+  color: var(--text-mid); line-height: 1.65;
+}
+.cap-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+.cap-tag {
+  padding: .38rem 1rem; border-radius: 2px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  font-size: .72rem; color: var(--text-mid); font-weight: 500;
+  letter-spacing: .04em; text-transform: uppercase;
+}
+.cap-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cap-card-head {
+  padding: 1rem 1.4rem;
+  background: var(--teal);
+  font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(255,255,255,.8);
+}
+.cap-row {
+  display: flex; gap: 1rem; align-items: flex-start;
+  padding: .95rem 1.4rem;
+  border-bottom: 1px solid var(--border);
+  transition: background .15s;
+}
+.cap-row:last-child { border-bottom: none; }
+.cap-row:hover { background: var(--cream); }
+.cap-row-icon { font-size: .8rem; margin-top: .15rem; flex-shrink: 0; }
+.cap-row-text { font-size: .88rem; color: var(--text-mid); line-height: 1.55; font-weight: 300; }
+.cap-row-text strong { color: var(--text); font-weight: 500; }
+
+/* ─── TESTIMONIALS ─── */
+.testi { background: var(--white); overflow: hidden; }
+.testi-header { text-align: center; max-width: 520px; margin: 0 auto 3.5rem; }
+.stars { color: var(--teal); font-size: .9rem; letter-spacing: .1em; margin-bottom: 1.2rem; display: block; }
+.testi-track-wrap { overflow: hidden; position: relative; }
+.testi-track {
+  display: flex; gap: 1.5rem;
+  transition: transform .5s cubic-bezier(.4,0,.2,1);
+}
+.testi-card {
+  min-width: 340px;
+  background: var(--cream);
+  border: 1px solid var(--cream-dark);
+  border-radius: 8px;
+  padding: 2rem;
+  flex-shrink: 0;
+}
+.testi-card .t-stars { color: var(--teal); font-size: .8rem; margin-bottom: .8rem; }
+.testi-card .t-text { font-size: .95rem; color: var(--text-mid); line-height: 1.75; font-weight: 300; font-style: italic; margin-bottom: 1rem; }
+.testi-card .t-author { font-size: .75rem; font-weight: 600; color: var(--text); letter-spacing: .04em; text-transform: uppercase; }
+.testi-card .t-handle { font-size: .7rem; color: var(--text-soft); font-weight: 300; }
+.testi-nav { display: flex; justify-content: center; gap: .7rem; margin-top: 2rem; }
+.testi-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  border: 1.5px solid var(--teal-light);
+  background: transparent; cursor: pointer; transition: all .2s;
+}
+.testi-dot.active { background: var(--teal); border-color: var(--teal); width: 24px; border-radius: 4px; }
+
+/* ─── ITINERARIO ─── */
+.itinerario { background: var(--cream); }
+.itin-header { text-align: center; max-width: 620px; margin: 0 auto 3.5rem; }
+.itin-header .section-lead { margin: .8rem auto 0; }
+
+/* Tab buttons */
+.itin-tabs {
+  display: flex; gap: 0; justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 6px; overflow: hidden;
+  margin-bottom: 3rem; width: fit-content; margin-left: auto; margin-right: auto;
+  flex-wrap: wrap;
+}
+.itin-tab {
+  padding: .7rem 1.4rem;
+  background: var(--white); color: var(--text-mid);
+  font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  border-right: 1px solid var(--border); cursor: pointer;
+  transition: all .2s; white-space: nowrap;
+}
+.itin-tab:last-child { border-right: none; }
+.itin-tab.active { background: var(--teal); color: var(--white); }
+.itin-tab:hover:not(.active) { background: var(--cream); color: var(--teal); }
+
+/* Day cards */
+.itin-panel { display: none; }
+.itin-panel.active { display: block; }
+.days-list { display: flex; flex-direction: column; gap: 0; }
+.day-row {
+  display: grid; grid-template-columns: 80px 1fr;
+  gap: 0; align-items: stretch;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  overflow: hidden;
+  transition: box-shadow .2s;
+}
+.day-row:first-child { border-radius: 8px 8px 0 0; }
+.day-row:last-child  { border-bottom: 1px solid var(--border); border-radius: 0 0 8px 8px; }
+.day-row:hover { box-shadow: 0 4px 20px rgba(25,160,176,.1); z-index: 1; position: relative; }
+.day-num {
+  background: var(--teal); color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; padding: 1rem .5rem;
+  text-align: center;
+}
+.day-num .dn { font-size: .65rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+.day-num .dv { font-size: 1.5rem; font-weight: 700; line-height: 1; }
+.day-content { padding: 1.2rem 1.8rem; }
+.day-title { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: .3rem; }
+.day-desc { font-size: .88rem; color: var(--text-mid); line-height: 1.7; font-weight: 300; margin-bottom: .6rem; }
+.day-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+.day-tag {
+  font-size: .65rem; padding: .2rem .65rem; border-radius: 2px;
+  background: var(--teal-pale); color: var(--teal-deep);
+  font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+}
+
+/* Special day: accent color variant */
+.day-row.special .day-num { background: var(--teal-deep); }
+
+/* ─── PRECIOS ─── */
+.precios { background: var(--white); }
+.precios-top { display: grid; grid-template-columns: 1fr 1.4fr; gap: 7rem; align-items: start; }
+.price-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+.price-card {
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color .2s, transform .2s;
+}
+.price-card:hover { border-color: var(--teal-light); transform: translateY(-2px); }
+.price-card.featured {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+.price-card .pc-label { font-size: .65rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text-soft); margin-bottom: .5rem; }
+.price-card.featured .pc-label { color: rgba(255,255,255,.6); }
+.price-card .pc-amount { font-size: 2.8rem; font-weight: 700; color: var(--text); line-height: 1; letter-spacing: -.02em; }
+.price-card.featured .pc-amount { color: var(--white); }
+.price-card .pc-per { font-size: .78rem; color: var(--text-soft); margin-top: .4rem; font-weight: 300; }
+.price-card.featured .pc-per { color: rgba(255,255,255,.55); }
+
+.family-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem; }
+.family-card {
+  padding: 1.3rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: border-color .2s;
+}
+.family-card:hover { border-color: var(--teal); }
+.family-card .fc-comp { font-size: .78rem; color: var(--text-soft); font-weight: 300; margin-bottom: .4rem; line-height: 1.4; }
+.family-card .fc-total { font-size: 1.6rem; font-weight: 700; color: var(--text); letter-spacing: -.01em; }
+.family-card .fc-note { font-size: .68rem; color: var(--teal); font-weight: 500; margin-top: .2rem; text-transform: uppercase; letter-spacing: .06em; }
+
+.hotel-strip {
+  margin-top: 2rem;
+  padding: 1.5rem 2rem;
+  background: linear-gradient(to right, #e8f7f9, #f0fafb);
+  border: 1px solid var(--teal-pale);
+  border-radius: 8px;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+}
+.hotel-strip .hs-text .hs-title { font-size: .9rem; font-weight: 600; color: var(--text); margin-bottom: .3rem; }
+.hotel-strip .hs-text .hs-desc { font-size: .82rem; color: var(--text-mid); font-weight: 300; max-width: 440px; line-height: 1.55; }
+.hotel-badge {
+  background: var(--teal); color: var(--white);
+  padding: .5rem 1.2rem; border-radius: 2px;
+  font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ─── INCLUYE ─── */
+.incluye { background: var(--teal); }
+.incluye .eyebrow { color: rgba(255,255,255,.5); text-align: center; }
+.incluye h2 { color: var(--white); text-align: center; }
+.incluye h2 em { color: rgba(255,255,255,.65); }
+.inc-sub { text-align: center; color: rgba(255,255,255,.55); font-size: .9rem; font-weight: 300; margin-bottom: 3.5rem; }
+.inc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.inc-col {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 8px; padding: 1.8rem 2rem; overflow: hidden;
+}
+.inc-col-label { font-size: .65rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 1.2rem; }
+.inc-item {
+  display: flex; gap: .9rem; align-items: flex-start;
+  padding: .65rem 0; border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.inc-item:last-child { border-bottom: none; }
+.inc-check { font-size: .8rem; margin-top: .1rem; flex-shrink: 0; }
+.inc-item-text strong { font-size: .88rem; font-weight: 500; color: var(--white); display: block; }
+.inc-item-text span { font-size: .75rem; color: rgba(255,255,255,.45); font-weight: 300; }
+
+/* ─── RESERVA ─── */
+.reserva { background: var(--cream); }
+.reserva-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7rem; align-items: start; }
+.reserva-left .lead { font-size: 1.05rem; color: var(--text-mid); line-height: 1.85; font-weight: 300; margin-bottom: 2.5rem; }
+.steps { display: flex; flex-direction: column; gap: 0; }
+.step {
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  padding: 1.3rem 0; border-bottom: 1px solid var(--border);
+}
+.step:last-child { border-bottom: none; }
+.step-n {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--teal); color: var(--white);
+  font-size: .8rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.step-body strong { font-size: .9rem; font-weight: 600; color: var(--text); display: block; margin-bottom: .2rem; }
+.step-body span { font-size: .82rem; color: var(--text-mid); font-weight: 300; line-height: 1.5; }
+
+/* CTA card */
+.cta-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.5rem;
+  position: sticky; top: 96px;
+  overflow: hidden;
+}
+.cta-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: var(--teal);
+}
+.cta-label { font-size: .65rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--teal); margin-bottom: .8rem; }
+.cta-title { font-size: 1.9rem; font-weight: 300; color: var(--text); line-height: 1.2; margin-bottom: .6rem; }
+.cta-title strong { font-weight: 700; }
+.cta-desc { font-size: .88rem; color: var(--text-soft); line-height: 1.65; font-weight: 300; margin-bottom: 1.8rem; }
+.cta-list { margin-bottom: 2rem; }
+.cta-li { display: flex; gap: .7rem; align-items: center; padding: .45rem 0; }
+.cta-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+.cta-li span { font-size: .82rem; color: var(--text-mid); font-weight: 300; }
+.wa-btn {
+  display: flex; align-items: center; justify-content: center; gap: .6rem;
+  width: 100%; background: #25d366; color: var(--white);
+  padding: 1rem; border-radius: 4px;
+  font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  text-decoration: none; transition: all .2s;
+}
+.wa-btn:hover { background: #1db954; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,211,102,.3); }
+.wa-btn .wa-icon { font-size: 1rem; }
+.cta-note { margin-top: 1rem; font-size: .72rem; color: var(--text-soft); text-align: center; font-weight: 300; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: #0a2029;
+  padding: 3rem;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.2rem;
+}
+.foot-logo { font-size: 1.05rem; font-weight: 700; color: rgba(255,255,255,.6); text-transform: uppercase; letter-spacing: .06em; }
+.foot-logo span { font-weight: 200; }
+.foot-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+.foot-link { font-size: .72rem; color: rgba(255,255,255,.35); text-decoration: none; font-weight: 300; transition: color .2s; }
+.foot-link:hover { color: var(--teal-light); }
+.foot-copy { font-size: .7rem; color: rgba(255,255,255,.25); font-weight: 300; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 960px) {
+  .intro-grid, .capitan-grid, .precios-top, .reserva-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+  .hero-bar { grid-template-columns: repeat(2, 1fr); }
+  nav { padding: 0 1.5rem; }
+  .nav-link { display: none; }
+  section { padding: 5rem 1.5rem; }
+  .cta-card { position: static; }
+}
+@media (max-width: 620px) {
+  .hero-bar { grid-template-columns: repeat(2, 1fr); }
+  .price-cards { grid-template-columns: 1fr; }
+  .family-grid { grid-template-columns: 1fr 1fr; }
+  .inc-cols { grid-template-columns: 1fr; }
+  .itin-tabs { width: 100%; }
+  .itin-tab { flex: 1; text-align: center; }
+  .testi-card { min-width: 280px; }
+}
+
+/* ─── REVEAL ANIMATIONS ─── */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.d1 { transition-delay: .1s; }
+.d2 { transition-delay: .2s; }
+.d3 { transition-delay: .3s; }
+.d4 { transition-delay: .4s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Pirates<span>Maldives</span></a>
+  <div class="nav-right">
+    <a href="#itinerario" class="nav-link">La aventura</a>
+    <a href="#precios" class="nav-link">Precios</a>
+    <a href="#reserva" class="nav-btn">Reservar plaza</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-label">Maldivas · Solo para familias · Grupos de máximo 3</div>
+    <h1>
+      Enamórate del mar<br>
+      <strong>en familia</strong>
+    </h1>
+    <p class="hero-sub">7 días en el océano Índico con Moosa, un maldivo local con más de 15 años en el agua. Tiburones, tortugas, rayas y delfines — en grupos pequeños, lejos de todo.</p>
+    <div class="hero-ctas">
+      <a href="#reserva" class="btn-teal">Quiero reservar</a>
+      <a href="#itinerario" class="btn-ghost">Ver el itinerario</a>
+    </div>
+  </div>
+  <div class="hero-bar">
+    <div class="hero-bar-item"><div class="n">7</div><div class="l">días de aventura</div></div>
+    <div class="hero-bar-item"><div class="n">3</div><div class="l">familias máximo</div></div>
+    <div class="hero-bar-item"><div class="n">15+</div><div class="l">años de Moosa</div></div>
+    <div class="hero-bar-item"><div class="n">0</div><div class="l">resorts masivos</div></div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="reveal">
+        <div class="eyebrow">Por qué Pirates Maldives</div>
+        <h2>Maldivas <em>existe</em> más allá<br>del <strong>resort</strong></h2>
+        <div class="intro-text">
+          <p>Llevas años soñando con llevar a tus hijos a Maldivas. Cuando buscas, encuentras lo mismo: resorts de lujo con 300 habitaciones, excursiones en barco con 30 desconocidos, guías que apenas saben tu nombre.</p>
+          <p><strong>Nosotros hacemos lo contrario.</strong> Grupos de máximo 3 familias. Un guía maldivo local que conoce cada rincón del océano. Una narrativa pirata que convierte cada jornada en una misión que tus hijos recordarán de por vida.</p>
+          <blockquote class="intro-quote">"No es un tour. Es una aventura local. Grupos pequeños, cero postureo y mucho océano."</blockquote>
+          <p>No vendemos Maldivas. Vendemos la semana más salvaje, más humana y más real que tu familia va a vivir jamás.</p>
+        </div>
+      </div>
+      <div class="intro-nums reveal d2">
+        <div class="intro-num-row">
+          <div class="n">3</div>
+          <div class="l">familias por salida como máximo</div>
+        </div>
+        <div class="intro-num-row">
+          <div class="n">7</div>
+          <div class="l">días de experiencia completa</div>
+        </div>
+        <div class="intro-num-row">
+          <div class="n">15+</div>
+          <div class="l">años de Moosa conociendo este océano</div>
+        </div>
+        <div class="intro-num-row">
+          <div class="n">∞</div>
+          <div class="l">recuerdos que tus hijos contarán toda la vida</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <div class="container">
+    <div class="testi-header reveal">
+      <div class="eyebrow">Lo que dicen</div>
+      <h2>Lo que opinan<br><strong>nuestras familias</strong></h2>
+    </div>
+    <div class="testi-track-wrap reveal d1">
+      <div class="testi-track" id="testiTrack">
+
+        <div class="testi-card">
+          <div class="t-stars">⭐⭐⭐⭐⭐</div>
+          <p class="t-text">"El viaje de nuestra vida. Mis hijos no han parado de hablar de Moosa y los tiburones desde que volvimos. Una experiencia completamente diferente a cualquier cosa que habíamos hecho antes."</p>
+          <div class="t-author">Laura M.</div>
+          <div class="t-handle">Familia de 4 · Maafushi 2024</div>
+        </div>
+
+        <div class="testi-card">
+          <div class="t-stars">⭐⭐⭐⭐⭐</div>
+          <p class="t-text">"Tenía fobia al mar y me ha encantado. Grandes profesionales. Me he sentido super segura los 7 días. El Pirates Crown fue una experiencia que no tiene palabras. 100% recomendable."</p>
+          <div class="t-author">Nieves G.</div>
+          <div class="t-handle">Familia con 3 niños · 2024</div>
+        </div>
+
+        <div class="testi-card">
+          <div class="t-stars">⭐⭐⭐⭐⭐</div>
+          <p class="t-text">"Para mí fue un antes y un después. La pesca nocturna con Moosa, los tiburones nodriza... Nunca había hecho un viaje tan bien organizado y tan auténtico. Repetimos."</p>
+          <div class="t-author">Pep T.</div>
+          <div class="t-handle">Familia de 5 · 2024</div>
+        </div>
+
+        <div class="testi-card">
+          <div class="t-stars">⭐⭐⭐⭐⭐</div>
+          <p class="t-text">"El día del tiburón ballena fue mágico. Mis hijos tenían 6 y 9 años y lo vivieron como si fueran piratas de verdad. El kit pirata que llega a casa antes del viaje ya es una experiencia en sí."</p>
+          <div class="t-author">Ana R.</div>
+          <div class="t-handle">Familia de 4 · Maafushi 2023</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="testi-nav" id="testiNav">
+      <div class="testi-dot active" onclick="goTesti(0)"></div>
+      <div class="testi-dot" onclick="goTesti(1)"></div>
+      <div class="testi-dot" onclick="goTesti(2)"></div>
+      <div class="testi-dot" onclick="goTesti(3)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPITÁN -->
+<section class="capitan">
+  <div class="container">
+    <div class="capitan-grid">
+      <div class="reveal">
+        <div class="eyebrow">El corazón de la experiencia</div>
+        <h2>Conoce a <strong>Moosa</strong>,<br><em>el Capitán</em></h2>
+        <div class="capitan-text">
+          <p>Moosa es maldivo. Lleva más de 15 años en este océano — no como guía turístico, sino como alguien que creció aquí. Sabe dónde duermen las tortugas, en qué época aparecen los tiburones ballena y cómo leer las corrientes.</p>
+          <p><strong>Se parece a Jack Sparrow.</strong> Los niños lo saben desde el primer minuto. No es un detalle de marketing — es la razón por la que esta experiencia es única e irrepetible.</p>
+          <p>No lleva grupos de 20 personas. No alimenta animales para el espectáculo. No sigue rutas fijas. Cada semana es diferente porque el océano lo es.</p>
+          <blockquote class="cap-quote">"Solo grupos pequeños y experiencias reales. Aquí no hacemos tours masivos."</blockquote>
+          <div class="cap-tags">
+            <span class="cap-tag">Guía local</span>
+            <span class="cap-tag">+15 años</span>
+            <span class="cap-tag">Solo familias</span>
+            <span class="cap-tag">GoPro + drone</span>
+            <span class="cap-tag">Fauna en libertad</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="cap-card">
+          <div class="cap-card-head">Lo que hace Moosa cada semana</div>
+          <div class="cap-row"><div class="cap-row-icon">🐢</div><div class="cap-row-text"><strong>Coral Garden</strong> — Safari marino en busca de tortugas. Snorkel en corales vírgenes.</div></div>
+          <div class="cap-row"><div class="cap-row-icon">🦈</div><div class="cap-row-text"><strong>Tiburones nodriza</strong> — En su entorno natural. Sin alimentarlos. Solo respetándolos.</div></div>
+          <div class="cap-row"><div class="cap-row-icon">🐳</div><div class="cap-row-text"><strong>Pirates Crown</strong> — La gran jornada. Tiburón ballena, mantas, delfines y sorpresas.</div></div>
+          <div class="cap-row"><div class="cap-row-icon">🌙</div><div class="cap-row-text"><strong>Fishing night trip</strong> — Pesca nocturna tradicional maldiva. El océano de noche.</div></div>
+          <div class="cap-row"><div class="cap-row-icon">🍽️</div><div class="cap-row-text"><strong>Experiencia local</strong> — Cultura y gastronomía maldiva auténtica.</div></div>
+          <div class="cap-row"><div class="cap-row-icon">🏝️</div><div class="cap-row-text"><strong>Resort day</strong> — Un día de relax total. Bebidas y comida incluidas.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ITINERARIO -->
+<section class="itinerario" id="itinerario">
+  <div class="container">
+    <div class="itin-header reveal">
+      <div class="eyebrow">La aventura día a día</div>
+      <h2>7 días en busca<br>del <strong>tesoro perdido</strong></h2>
+      <p class="section-lead">Cada jornada tiene nombre, misión y una criatura marina protagonista. Los niños lo viven como una expedición. Los padres lo recuerdan como la mejor semana de su vida.</p>
+    </div>
+
+    <div class="itin-tabs reveal d1">
+      <div class="itin-tab active" onclick="switchTab('semana')">La semana</div>
+      <div class="itin-tab" onclick="switchTab('safaris')">Safaris marinos</div>
+      <div class="itin-tab" onclick="switchTab('extras')">Experiencias extra</div>
+    </div>
+
+    <!-- Panel: La semana completa -->
+    <div class="itin-panel active" id="tab-semana">
+      <div class="days-list reveal">
+        <div class="day-row">
+          <div class="day-num"><div class="dn">Día</div><div class="dv">1</div></div>
+          <div class="day-content">
+            <div class="day-title">Llegada — Bienvenidos a Maafushi</div>
+            <div class="day-desc">Recogida en el aeropuerto de Malé. Ferry a Maafushi (30 min). Check-in, pequeño tour de la isla de la mano de Moosa y primer snorkel opcional con bebidas de bienvenida.</div>
+            <div class="day-tags"><span class="day-tag">Transfer incluido</span><span class="day-tag">Welcome drink</span></div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-num"><div class="dn">Día</div><div class="dv">2</div></div>
+          <div class="day-content">
+            <div class="day-title">Sink & Ship — Coral Garden</div>
+            <div class="day-desc">Primer safari marino. Coral garden en busca de tortugas. Snorkel rodeados de corales vírgenes. Parada en Gulhi, isla local donde comeremos alejados del turismo.</div>
+            <div class="day-tags"><span class="day-tag">🐢 Tortugas</span><span class="day-tag">Comida incluida</span><span class="day-tag">GoPro</span></div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-num"><div class="dn">Día</div><div class="dv">3</div></div>
+          <div class="day-content">
+            <div class="day-title">The Compass Vavuu — Tiburones</div>
+            <div class="day-desc">Segundo safari marino. En búsqueda de tiburones nodriza. El camino siempre sorprende — rayas, delfines, tortugas. El océano decide.</div>
+            <div class="day-tags"><span class="day-tag">🦈 Tiburones nodriza</span><span class="day-tag">Comida incluida</span><span class="day-tag">GoPro</span></div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-num"><div class="dn">Día</div><div class="dv">4</div></div>
+          <div class="day-content">
+            <div class="day-title">Día libre — Maafushi</div>
+            <div class="day-desc">Un día para respirar. Playa, buceo opcional, hobbycat o simplemente no hacer nada. Maafushi tiene mucho que ofrecer. Cada familia decide.</div>
+            <div class="day-tags"><span class="day-tag">Actividades opcionales</span></div>
+          </div>
+        </div>
+        <div class="day-row special">
+          <div class="day-num"><div class="dn">Día</div><div class="dv">5</div></div>
+          <div class="day-content">
+            <div class="day-title">Pirates Crown ✦ El gran día</div>
+            <div class="day-desc">La gran jornada. Nos alejamos mar adentro hacia un área donde es muy común encontrar tiburones ballena y mantas gigantes. Delfines, quizás ballenas piloto. El día más épico de la semana.</div>
+            <div class="day-tags"><span class="day-tag">🐳 Tiburón ballena</span><span class="day-tag">🦅 Mantas</span><span class="day-tag">Comida incluida</span><span class="day-tag">Drone</span></div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-num"><div class="dn">Día</div><div class="dv">6</div></div>
+          <div class="day-content">
+            <div class="day-title">Bottle of Rum — Resort Day</div>
+            <div class="day-desc">Día de relax en resort. Bebidas y comida incluidas. Después de 5 días de aventura, el cuerpo lo pide. Los niños no querrán que acabe.</div>
+            <div class="day-tags"><span class="day-tag">🏖️ Resort day</span><span class="day-tag">Todo incluido</span></div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-num"><div class="dn">Día</div><div class="dv">7</div></div>
+          <div class="day-content">
+            <div class="day-title">Despedida — Regreso a casa</div>
+            <div class="day-desc">Último baño, desayuno en la isla y transfer al aeropuerto de Malé. Os lleváis Maldivas en el corazón — y vosotros os habéis ganado el mar.</div>
+            <div class="day-tags"><span class="day-tag">Transfer incluido</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: Safaris -->
+    <div class="itin-panel" id="tab-safaris">
+      <div class="days-list reveal">
+        <div class="day-row">
+          <div class="day-num"><div class="dn">Safari</div><div class="dv">1</div></div>
+          <div class="day-content">
+            <div class="day-title">Coral Garden — Tortugas</div>
+            <div class="day-desc">Mañana entera en el océano. Coral garden virgen, snorkel entre tortugas y peces tropicales. Comida en Gulhi, isla local sin turistas.</div>
+            <div class="day-tags"><span class="day-tag">🐢 Tortugas</span><span class="day-tag">Comida incluida</span><span class="day-tag">GoPro</span><span class="day-tag">Día 2</span></div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-num"><div class="dn">Safari</div><div class="dv">2</div></div>
+          <div class="day-content">
+            <div class="day-title">The Compass — Tiburones nodriza</div>
+            <div class="day-desc">Safari marino en busca de tiburones nodriza en su hábitat natural. Sin shows, sin trampas. El océano y sus secretos.</div>
+            <div class="day-tags"><span class="day-tag">🦈 Tiburones</span><span class="day-tag">🐬 Delfines</span><span class="day-tag">Comida incluida</span><span class="day-tag">Día 3</span></div>
+          </div>
+        </div>
+        <div class="day-row special">
+          <div class="day-num"><div class="dn">Safari</div><div class="dv">3</div></div>
+          <div class="day-content">
+            <div class="day-title">Pirates Crown ✦ El pináculo</div>
+            <div class="day-desc">El safari definitivo. Zonas de tiburón ballena y manta raya. Mar abierto, drone en acción y el momento más épico de la semana garantizado.</div>
+            <div class="day-tags"><span class="day-tag">🐳 Tiburón ballena</span><span class="day-tag">🦅 Mantas</span><span class="day-tag">Drone</span><span class="day-tag">Día 5</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel: Extras -->
+    <div class="itin-panel" id="tab-extras">
+      <div class="days-list reveal">
+        <div class="day-row">
+          <div class="day-num"><div class="dn">Noche</div><div class="dv">🌙</div></div>
+          <div class="day-content">
+            <div class="day-title">Fishing Night Trip — El océano de noche</div>
+            <div class="day-desc">Salida nocturna de pesca tradicional maldiva. Moosa al timón, estrellas sobre el agua. Una de esas experiencias que no se olvidan.</div>
+            <div class="day-tags"><span class="day-tag">🌙 Pesca nocturna</span><span class="day-tag">Incluido</span></div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-num"><div class="dn">Extra</div><div class="dv">🍽️</div></div>
+          <div class="day-content">
+            <div class="day-title">Experiencia local — Cultura maldiva</div>
+            <div class="day-desc">Gastronomía y cultura maldiva auténtica. Porque Maldivas es mucho más que sus aguas turquesas.</div>
+            <div class="day-tags"><span class="day-tag">🍽️ Cultura local</span><span class="day-tag">Comida incluida</span></div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-num"><div class="dn">Extra</div><div class="dv">🏝️</div></div>
+          <div class="day-content">
+            <div class="day-title">Resort Day — Bebidas & relax</div>
+            <div class="day-desc">Un día entero en resort de primera línea. Bebidas y comida todo incluido. Merecido descanso entre aventuras.</div>
+            <div class="day-tags"><span class="day-tag">🏖️ Resort day</span><span class="day-tag">Todo incluido</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section class="precios" id="precios">
+  <div class="container">
+    <div class="precios-top">
+      <div class="reveal">
+        <div class="eyebrow">Inversión</div>
+        <h2>Precio <em>transparente</em>,<br>sin <strong>sorpresas</strong></h2>
+        <p class="section-lead">Precio por persona, solo la experiencia. El alojamiento no está incluido — te recomendamos nuestro hotel partner en Maafushi con tarifa especial, o lo buscas por tu cuenta.</p>
+      </div>
+      <div class="reveal d2">
+        <div class="price-cards">
+          <div class="price-card featured">
+            <div class="pc-label">Adulto</div>
+            <div class="pc-amount">1.100€</div>
+            <div class="pc-per">por persona · toda la experiencia</div>
+          </div>
+          <div class="price-card">
+            <div class="pc-label">Niño (3–12 años)</div>
+            <div class="pc-amount">650€</div>
+            <div class="pc-per">mismas actividades que los adultos</div>
+          </div>
+        </div>
+        <div class="family-grid">
+          <div class="family-card">
+            <div class="fc-comp">2 adultos + 1 niño</div>
+            <div class="fc-total">2.850 €</div>
+            <div class="fc-note">familia</div>
+          </div>
+          <div class="family-card">
+            <div class="fc-comp">2 adultos + 2 niños</div>
+            <div class="fc-total">3.500 €</div>
+            <div class="fc-note">más habitual</div>
+          </div>
+          <div class="family-card">
+            <div class="fc-comp">2 adultos + 3 niños</div>
+            <div class="fc-total">4.150 €</div>
+            <div class="fc-note">familia grande</div>
+          </div>
+          <div class="family-card">
+            <div class="fc-comp">2 adultos + 4 niños</div>
+            <div class="fc-total">4.800 €</div>
+            <div class="fc-note">familia numerosa</div>
+          </div>
+        </div>
+        <div class="hotel-strip reveal d3">
+          <div class="hs-text">
+            <div class="hs-title">¿Quieres que gestionemos también el hotel?</div>
+            <div class="hs-desc">Acuerdo con hotel en primera línea en Maafushi — hab. familiar con piscina a 170 €/noche. Tarifa especial para clientes Pirates Maldives.</div>
+          </div>
+          <span class="hotel-badge">Add-on disponible</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUYE -->
+<section class="incluye">
+  <div class="container">
+    <div class="eyebrow reveal">Lo que está dentro</div>
+    <h2 class="reveal d1">Qué <em>incluye</em> la <strong>experiencia</strong></h2>
+    <p class="inc-sub reveal d2">Todo lo que necesitas para vivir la aventura pirata. Sin letra pequeña.</p>
+    <div class="inc-cols reveal d3">
+      <div class="inc-col">
+        <div class="inc-col-label">Incluido</div>
+        <div class="inc-item"><span class="inc-check">✓</span><div class="inc-item-text"><strong>Transfer aeropuerto ida y vuelta</strong><span>Recogida en Malé y ferry a Maafushi</span></div></div>
+        <div class="inc-item"><span class="inc-check">✓</span><div class="inc-item-text"><strong>3 safaris marinos completos</strong><span>Días 2, 3 y 5 — jornadas enteras en el océano</span></div></div>
+        <div class="inc-item"><span class="inc-check">✓</span><div class="inc-item-text"><strong>Comidas en excursiones de barco</strong><span>Lunch incluido en todos los días de safari</span></div></div>
+        <div class="inc-item"><span class="inc-check">✓</span><div class="inc-item-text"><strong>Resort day completo</strong><span>Día 6 — bebidas y comida todo incluido</span></div></div>
+        <div class="inc-item"><span class="inc-check">✓</span><div class="inc-item-text"><strong>Fishing night trip</strong><span>Pesca nocturna tradicional maldiva</span></div></div>
+        <div class="inc-item"><span class="inc-check">✓</span><div class="inc-item-text"><strong>Experiencia gastronómica local</strong><span>Comida y cultura maldiva auténtica</span></div></div>
+        <div class="inc-item"><span class="inc-check">✓</span><div class="inc-item-text"><strong>Fotos y vídeos GoPro + drone</strong><span>Todo el material audiovisual de la semana</span></div></div>
+        <div class="inc-item"><span class="inc-check">✓</span><div class="inc-item-text"><strong>Moosa en todo momento</strong><span>Tu guía local exclusivo los 7 días</span></div></div>
+        <div class="inc-item"><span class="inc-check">✓</span><div class="inc-item-text"><strong>Kit pirata para los niños</strong><span>Enviado a casa antes del viaje</span></div></div>
+      </div>
+      <div class="inc-col">
+        <div class="inc-col-label">No incluido</div>
+        <div class="inc-item"><span class="inc-check" style="opacity:.4">✗</span><div class="inc-item-text"><strong>Vuelo internacional a Malé</strong><span>Te ayudamos a encontrar el mejor</span></div></div>
+        <div class="inc-item"><span class="inc-check" style="opacity:.4">✗</span><div class="inc-item-text"><strong>Alojamiento</strong><span>Add-on disponible con hotel partner en Maafushi</span></div></div>
+        <div class="inc-item"><span class="inc-check" style="opacity:.4">✗</span><div class="inc-item-text"><strong>Seguro de viaje</strong><span>Obligatorio — te recomendamos las mejores opciones</span></div></div>
+        <div class="inc-item"><span class="inc-check" style="opacity:.4">✗</span><div class="inc-item-text"><strong>Cenas</strong><span>Maafushi tiene buenas opciones a precios locales</span></div></div>
+        <div class="inc-item"><span class="inc-check" style="opacity:.4">✗</span><div class="inc-item-text"><strong>Actividades del día libre</strong><span>Buceo, hobbycat, motos de agua — opcionales</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVA -->
+<section class="reserva" id="reserva">
+  <div class="container">
+    <div class="reserva-grid">
+      <div class="reveal">
+        <div class="eyebrow">Proceso de reserva</div>
+        <h2>¿Tu familia<br>está <em>lista</em>?</h2>
+        <p class="lead">Las plazas son muy limitadas — máximo 3 familias por salida. Si tienes una fecha en mente, escríbenos y te confirmamos disponibilidad en menos de 24 horas.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="step-n">1</div>
+            <div class="step-body"><strong>WhatsApp</strong><span>Escríbenos con tu fecha preferida. Te confirmamos disponibilidad en menos de 24h.</span></div>
+          </div>
+          <div class="step">
+            <div class="step-n">2</div>
+            <div class="step-body"><strong>Depósito de reserva — 300 €</strong><span>Confirma tu plaza con un depósito. Tienes 24h desde nuestra confirmación.</span></div>
+          </div>
+          <div class="step">
+            <div class="step-n">3</div>
+            <div class="step-body"><strong>Preparación del viaje</strong><span>Kit pirata para los niños enviado a casa. Info completa del viaje por WhatsApp.</span></div>
+          </div>
+          <div class="step">
+            <div class="step-n">4</div>
+            <div class="step-body"><strong>Nos vemos en Malé</strong><span>Moosa os recoge en el aeropuerto. La aventura empieza.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="cta-card">
+          <div class="cta-label">Plazas limitadas</div>
+          <div class="cta-title">Reserva tu<br><strong>aventura pirata</strong></div>
+          <div class="cta-desc">Máximo 3 familias por salida. Cuando el grupo está completo, la fecha se cierra.</div>
+          <div class="cta-list">
+            <div class="cta-li"><div class="cta-dot"></div><span>Solo familias con niños</span></div>
+            <div class="cta-li"><div class="cta-dot"></div><span>Respuesta en menos de 24h</span></div>
+            <div class="cta-li"><div class="cta-dot"></div><span>Depósito de reserva 300 €</span></div>
+            <div class="cta-li"><div class="cta-dot"></div><span>Precio desde 2.850 € por familia</span></div>
+          </div>
+          <a href="https://wa.me/34600000000?text=Hola!%20Me%20interesa%20la%20experiencia%20Pirates%20Maldives%20para%20mi%20familia" class="wa-btn">
+            <span class="wa-icon">💬</span> Escríbenos por WhatsApp
+          </a>
+          <p class="cta-note">Sin compromiso · Solo información</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">Pirates<span>Maldives</span></div>
+  <div class="foot-links">
+    <a href="mailto:hola@piratesmaldives.com" class="foot-link">hola@piratesmaldives.com</a>
+    <a href="#" class="foot-link">Aviso legal</a>
+    <a href="#" class="foot-link">Política de privacidad</a>
+  </div>
+  <div class="foot-copy">© 2025 Pirates Maldives · Solo para familias con niños</div>
+</footer>
+
+<script>
+/* ── NAV scroll ── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* ── Reveal on scroll ── */
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+/* ── Testimonials slider ── */
+let testiIdx = 0;
+const track = document.getElementById('testiTrack');
+const dots = document.querySelectorAll('.testi-dot');
+const cards = document.querySelectorAll('.testi-card');
+
+function goTesti(idx) {
+  testiIdx = idx;
+  const cardW = cards[0].offsetWidth + 24; // gap = 1.5rem ≈ 24px
+  track.style.transform = `translateX(-${idx * cardW}px)`;
+  dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+}
+
+// Auto-advance
+setInterval(() => {
+  goTesti((testiIdx + 1) % cards.length);
+}, 5000);
+
+// Handle resize
+window.addEventListener('resize', () => goTesti(testiIdx));
+
+/* ── Itinerary tabs ── */
+function switchTab(id) {
+  document.querySelectorAll('.itin-tab').forEach((t, i) => {
+    const ids = ['semana','safaris','extras'];
+    t.classList.toggle('active', ids[i] === id);
+  });
+  document.querySelectorAll('.itin-panel').forEach(p => {
+    p.classList.toggle('active', p.id === 'tab-' + id);
+  });
+}
+</script>
+</body>
+</html>
